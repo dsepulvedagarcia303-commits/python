@@ -11,6 +11,13 @@ headers = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
 }
 
+@st.cache_data(ttl=1800)
+def datos():
+    respuesta = requests.get(URL, headers = headers, timeout=45)
+    respuesta.raise_for_status()
+    datos = respuesta.json()
+    return datos
+    
 def get_cp():
     ubicacion = get_geolocation()
     if ubicacion:
@@ -23,16 +30,12 @@ def get_cp():
         cp = datos_direccion.get("postcode")
     return cp
 
-@st.cache_data(ttl=1800)
-def get_precio(cp):
-    respuesta = requests.get(URL, headers = headers, timeout=45)
-    respuesta.raise_for_status()
-    datos = respuesta.json()                    # Hasta esta línea se extraen los datos actualizados de la página oficial
+def get_precio(cp):                            # Hasta esta línea se extraen los datos actualizados de la página oficial
     contador = 0
     total = 0
     lista = []
     calles = []
-    for i in datos[PRECIOS]:                    # Se usa un for para acceder a los precios de la gasolina según las gasolineras dentro 
+    for i in datos()[PRECIOS]:                  # Se usa un for para acceder a los precios de la gasolina según las gasolineras dentro 
         if i["C.P."] == str(cp):                # de la zona en la que te encuentres (por código postal). i["C.P."] es el código postal, etc.
             if i[GASOLINA] != "":
                 p = float(i[GASOLINA].split(",")[0] + "." + i[GASOLINA].split(",")[1])
@@ -59,14 +62,10 @@ def get_precio(cp):
         st.write("El precio medio de la gasolina en tu zona es de", media, "euros el litro")
         return media
 
-@st.cache_data(ttl=1800)
 def get_media(cp):                              # Esta función es igual que la anterior solo que devuelve solo la media
-    respuesta = requests.get(URL, headers = headers, timeout=45)
-    respuesta.raise_for_status()
-    datos = respuesta.json()
     contador = 0
     total = 0
-    for i in datos[PRECIOS]:
+    for i in datos()[PRECIOS]:
         if i["C.P."] == str(cp):
             if i[GASOLINA] != "":
                 p = float(i[GASOLINA].split(",")[0] + "." + i[GASOLINA].split(",")[1])
