@@ -7,6 +7,9 @@ URL = "https://energia.serviciosmin.gob.es/ServiciosRESTCarburantes/PreciosCarbu
 PRECIOS = "ListaEESSPrecio"
 GASOLINA = "Precio Gasolina 95 E5"
 CALLE = "Dirección"
+headers = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+}
 
 def get_cp():
     ubicacion = get_geolocation()
@@ -21,7 +24,7 @@ def get_cp():
     return cp
 
 def get_precio(cp):
-    respuesta = requests.get(URL, timeout=15)
+    respuesta = requests.get(URL, headers = headers, timeout=45)
     respuesta.raise_for_status()
     datos = respuesta.json()                    # Hasta esta línea se extraen los datos actualizados de la página oficial
     contador = 0
@@ -56,7 +59,7 @@ def get_precio(cp):
         return media
 
 def get_media(cp):                              # Esta función es igual que la anterior solo que devuelve solo la media
-    respuesta = requests.get(URL, timeout=15)
+    respuesta = requests.get(URL, headers = headers, timeout=45)
     respuesta.raise_for_status()
     datos = respuesta.json()
     contador = 0
