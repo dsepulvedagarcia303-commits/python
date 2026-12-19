@@ -44,7 +44,10 @@ def get_precio(cp):                            # Hasta esta línea se extraen lo
                 calles.append(c)
                 contador += 1                   # En resumen, el bucle for se encarga de recopilar los precios de cada gasolinera
                 total += p                      # de la zona para hacer la media, al mismo tiempo que los añade una lista para
-    media = round(total / contador, 3)          # sacar la más barata y la más cara del mismo tipo de gasolina. (95 E5)
+if contador != 0:
+    media = round(total / contador, 3)
+else:
+  media = 0          # sacar la más barata y la más cara del mismo tipo de gasolina. (95 E5)
     lista_nueva = lista
     lista_nueva.sort()
     barato = lista_nueva[0]
