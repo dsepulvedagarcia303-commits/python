@@ -23,6 +23,7 @@ def get_cp():
         cp = datos_direccion.get("postcode")
     return cp
 
+@st.cache_data(ttl=1800)
 def get_precio(cp):
     respuesta = requests.get(URL, headers = headers, timeout=45)
     respuesta.raise_for_status()
@@ -58,6 +59,7 @@ def get_precio(cp):
         st.write("El precio medio de la gasolina en tu zona es de", media, "euros el litro")
         return media
 
+@st.cache_data(ttl=1800)
 def get_media(cp):                              # Esta función es igual que la anterior solo que devuelve solo la media
     respuesta = requests.get(URL, headers = headers, timeout=45)
     respuesta.raise_for_status()
