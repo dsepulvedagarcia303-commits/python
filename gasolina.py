@@ -17,6 +17,16 @@ headers = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
 }
 
+def ordenar(lista1, lista2, lista3):
+    n = len(lista1)
+    for i in range(n - 1):
+        for j in range(n - 1 - i):
+            if lista1[j] > lista1[j + 1]:
+                lista1[j], lista1[j + 1] = lista1[j + 1], lista1[j]
+                lista2[j], lista2[j + 1] = lista2[j + 1], lista2[j]
+                lista3[j], lista3[j + 1] = lista3[j + 1], lista3[j]
+    return lista1, lista2, lista3
+
 @st.cache_data(ttl=1800)
 def datos():
     respuesta = requests.get(URL, headers = headers, timeout=45)
@@ -32,7 +42,8 @@ def get_coords():
         return lat, lon
     return None, None
 
-def haversine(lat1, lon1, lat2, lon2):
+def haversine(lat2, lon2):
+    lat1, lon1 = get_coords()
     lat1 = math.radians(lat1)
     lat2 = math.radians(lat2)
     lon1 = math.radians(lon1)
@@ -41,22 +52,35 @@ def haversine(lat1, lon1, lat2, lon2):
     inc_lon = lon2 - lon1
     a = math.sin(inc_lat/2)**2 + math.cos(lat1)*math.cos(lat2)*(math.sin(inc_lon/2)**2)
     d = 2*R*math.asin(math.sqrt(a))
-    return d
+    return round(d, 2)
     
 def get_precio():
     lista = []
-    calles = []
+    distancia = []
     coords = []
-    lat1, lon1 = get_coords() 
     for i in datos()[PRECIOS]:
         lat2 = float(datos()[PRECIOS][i][LAT].replace(",","."))
         lon2 = float(datos()[PRECIOS][i][LON].replace(",","."))
-        if haversine(lat1, lon1, lat2, lon2) <= 2:
+        d = haversine(lat2, lon2)
+        if d <= 3:
             lista.append(float(datos()[PRECIOS][i][GASOLINA].replace(",",".")))
-            calles.append(datos()[PRECIOS][i][CALLE])
+            distancia.append(d)
             coords.append((lat2, lon2))
-    for i in lista
-    return lista, calles, coords
+    lista_ordenada, distancia_ordenada, coords_ordenada = ordenar(lista, distancia, coords)
+    distancia_ordenada1, lista_ordenada1, coords_ordenada1 = ordenar(distancia, lista, coords)
+    orden_precio = {"Precio": [], "Ubicación": [], "Distancia": []}
+    orden_distancia = {"Precio": [], "Ubicación": [], "Distancia": []} 
+    for i in lista_ordenada:
+        orden_precio["Precio"].append(lista_ordenada[i])
+        orden_precio["Ubicación"].append(coords_ordenada[i])
+        orden_precio["Distancia"].append(distancia_ordenada[i])
+    for i in distancia_ordenada1:
+        orden_distancia["Precio"].append(lista_ordenada1[i])
+        orden_distancia["Ubicación"].append(coords_ordenada1[i])
+        orden_distancia["Distancia"].append(distancia_ordenada1[i])
+    st.table(orden_precio)
+    st.table(orden_distancia)
+    return lista, distancias, coords
 
 def litros_distancia(distancia):
     return distancia * 0.06
