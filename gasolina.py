@@ -58,7 +58,7 @@ def get_precio():
     lista = []
     distancia = []
     coords = []
-    for i in datos()[PRECIOS]:
+    for i in range(datos()[PRECIOS] - 1):
         lat2 = float(datos()[PRECIOS][i][LAT].replace(",","."))
         lon2 = float(datos()[PRECIOS][i][LON].replace(",","."))
         d = haversine(lat2, lon2)
@@ -70,11 +70,11 @@ def get_precio():
     distancia_ordenada1, lista_ordenada1, coords_ordenada1 = ordenar(distancia, lista, coords)
     orden_precio = {"Precio": [], "Ubicación": [], "Distancia": []}
     orden_distancia = {"Precio": [], "Ubicación": [], "Distancia": []} 
-    for i in lista_ordenada:
+    for i in range(lista_ordenada - 1):
         orden_precio["Precio"].append(lista_ordenada[i])
         orden_precio["Ubicación"].append(coords_ordenada[i])
         orden_precio["Distancia"].append(distancia_ordenada[i])
-    for i in distancia_ordenada1:
+    for i in range(distancia_ordenada1 - 1):
         orden_distancia["Precio"].append(lista_ordenada1[i])
         orden_distancia["Ubicación"].append(coords_ordenada1[i])
         orden_distancia["Distancia"].append(distancia_ordenada1[i])
