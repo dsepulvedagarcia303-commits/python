@@ -2,11 +2,17 @@ import streamlit as st
 from streamlit_js_eval import get_geolocation
 from geopy.geocoders import Nominatim
 import requests
+import pandas as pd
+import math
+
+R = 6371
 
 URL = "https://energia.serviciosmin.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres"
 PRECIOS = "ListaEESSPrecio"
 GASOLINA = "Precio Gasolina 95 E5"
 CALLE = "Dirección"
+LAT = "Latitud"
+LON = "Longitud (WGS84)"
 headers = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
 }
@@ -18,64 +24,39 @@ def datos():
     datos = respuesta.json()
     return datos
     
-def get_cp():
+def get_coords():
     ubicacion = get_geolocation()
     if ubicacion:
-        latitud = ubicacion["coords"]["latitude"]
-        longitud = ubicacion["coords"]["longitude"]
-        geolocator = Nominatim(user_agent="mi_app_cp_espana")
-        coordenadas = str(latitud) + ", " + str(longitud)
-        direccion = geolocator.reverse(coordenadas)
-        datos_direccion = direccion.raw.get("address", {})
-        cp = datos_direccion.get("postcode")
-    return cp
+        lat = ubicacion["coords"]["latitude"]
+        lon = ubicacion["coords"]["longitude"]
+        return lat, lon
+    return None, None
 
-def get_precio(cp):                            # Hasta esta línea se extraen los datos actualizados de la página oficial
-    contador = 0
-    total = 0
+def haversine(lat1, lon1, lat2, lon2):
+    lat1 = math.radians(lat1)
+    lat2 = math.radians(lat2)
+    lon1 = math.radians(lon1)
+    lon2 = math.radians(lon2)
+    inc_lat = lat2 - lat1
+    inc_lon = lon2 - lon1
+    a = math.sin(inc_lat/2)**2 + math.cos(lat1)*math.cos(lat2)*(math.sin(inc_lon/2)**2)
+    d = 2*R*math.asin(math.sqrt(a))
+    return d
+    
+def get_precio():
     lista = []
     calles = []
-    for i in datos()[PRECIOS]:                  # Se usa un for para acceder a los precios de la gasolina según las gasolineras dentro 
-        if i["C.P."] == str(cp):                # de la zona en la que te encuentres (por código postal). i["C.P."] es el código postal, etc.
-            if i[GASOLINA] != "":
-                p = float(i[GASOLINA].split(",")[0] + "." + i[GASOLINA].split(",")[1])
-                c = i[CALLE]
-                lista.append(p)
-                calles.append(c)
-                contador += 1                   # En resumen, el bucle for se encarga de recopilar los precios de cada gasolinera
-                total += p                      # de la zona para hacer la media, al mismo tiempo que los añade una lista para
-    if contador != 0:
-        media = round(total / contador, 3)
-    else:
-        media = 0          # sacar la más barata y la más cara del mismo tipo de gasolina. (95 E5)
-    lista_nueva = lista
-    lista_nueva.sort()
-    barato = lista_nueva[0]
-    caro = lista_nueva[-1]
-    calle_barato = calles[lista.index(barato)]
-    calle_caro = calles[lista.index(caro)]
-    opcion = st.selectbox("Elige el precio que quieres saber:", ["Barato", "Caro", "Precio medio"])
-    if opcion in ("barato", "el mas barato", "mas barato", "2", "la segunda", "segunda", "Barato", "El mas barato", "Mas barato", "Más barato", "más barato", "El más barato", "el más barato", "Segunda", "La segunda"):
-        st.write("En", calle_barato, "la gasolina está a", barato, "eruos el litro")
-        return barato, calle_barato
-    elif opcion in ("caro", "el mas caro", "mas caro", "3", "la tercera", "tercera", "Caro", "El mas caro", "Mas caro", "Más caro", "más caro", "El más caro", "el más caro", "Tercera", "La tercera"):
-        st.write("En", calle_caro, "la gasolina está a", caro, "eruos el litro")
-        return caro, calle_caro
-    else:
-        st.write("El precio medio de la gasolina en tu zona es de", media, "euros el litro")
-        return media
-
-def get_media(cp):                              # Esta función es igual que la anterior solo que devuelve solo la media
-    contador = 0
-    total = 0
+    coords = []
+    lat1, lon1 = get_coords() 
     for i in datos()[PRECIOS]:
-        if i["C.P."] == str(cp):
-            if i[GASOLINA] != "":
-                p = float(i[GASOLINA].split(",")[0] + "." + i[GASOLINA].split(",")[1])
-                contador += 1
-                total += p
-    media = round(total / contador, 3)
-    return media
+        lat2 = float(datos()[PRECIOS][i][LAT].replace(",","."))
+        lon2 = float(datos()[PRECIOS][i][LON].replace(",","."))
+        if haversine(lat1, lon1, lat2, lon2) <= 2:
+            lista.append(float(datos()[PRECIOS][i][GASOLINA].replace(",",".")))
+            calles.append(datos()[PRECIOS][i][CALLE])
+            coords.append((lat2, lon2))
+    for i in lista
+    return lista, calles, coords
 
 def litros_distancia(distancia):
     return distancia * 0.06
