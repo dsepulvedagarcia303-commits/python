@@ -42,8 +42,7 @@ def get_coords():
         return lat, lon
     return None, None
 
-def haversine(lat2, lon2):
-    lat1, lon1 = get_coords()
+def haversine(lat1, lon1, lat2, lon2):
     lat1 = math.radians(lat1)
     lat2 = math.radians(lat2)
     lon1 = math.radians(lon1)
@@ -55,6 +54,7 @@ def haversine(lat2, lon2):
     return round(d, 2)
     
 def get_precio():
+    lat1, lon1 = get_coords()
     lista = []
     distancia = []
     coords = []
@@ -62,7 +62,7 @@ def get_precio():
     for i in range(len(estaciones)):
         lat2 = float(datos()[PRECIOS][i][LAT].replace(",","."))
         lon2 = float(datos()[PRECIOS][i][LON].replace(",","."))
-        d = haversine(lat2, lon2)
+        d = haversine(lat1, lon1, lat2, lon2)
         if d <= 3:
             if datos()[PRECIOS][i][GASOLINA] != "":
                 lista.append(float(datos()[PRECIOS][i][GASOLINA].replace(",",".")))
