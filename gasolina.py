@@ -54,7 +54,7 @@ def get_precio(cp):                            # Hasta esta línea se extraen lo
     caro = lista_nueva[-1]
     calle_barato = calles[lista.index(barato)]
     calle_caro = calles[lista.index(caro)]
-    opcion = st.text_input("¿Quieres saber el precio medio, el más barato o el más caro de tu zona?")
+    opcion = st.selectbox("Elige el precio que quieres saber:", ["Barato", "Caro", "Precio medio"])
     if opcion in ("barato", "el mas barato", "mas barato", "2", "la segunda", "segunda", "Barato", "El mas barato", "Mas barato", "Más barato", "más barato", "El más barato", "el más barato", "Segunda", "La segunda"):
         st.write("En", calle_barato, "la gasolina está a", barato, "eruos el litro")
         return barato, calle_barato
