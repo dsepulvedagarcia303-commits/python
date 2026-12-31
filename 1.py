@@ -7,4 +7,4 @@ if lat1 is None or lon1 is None:
   st.info("Permite el acceso a la ubicación o espera un momento")
 precio, distancia = gas.get_precio(lat1, lon1)
 st.dataframe(precio, column_config={"Ubicación": st.column_config.LinkColumn("Ubicación", display_text=r"#(.*)$")})
-st.dataframe(distancia)
+st.dataframe(distancia, column_config={"Ubicación": st.column_config.LinkColumn("Ubicación", display_text=r"#(.*)$")})
