@@ -6,5 +6,5 @@ lat1, lon1 = gas.get_coords()
 if lat1 is None or lon1 is None:
   st.info("Permite el acceso a la ubicación o espera un momento")
 precio, distancia = gas.get_precio(lat1, lon1)
-st.table(precio)
-st.table(distancia)
+st.dataframe(precio)
+st.dataframe(distancia)
