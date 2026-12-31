@@ -59,6 +59,7 @@ def get_precio(lat1, lon1):
     lista = []
     distancia = []
     coords = []
+    calles = []
     estaciones = datos()[PRECIOS]
     for i in range(len(estaciones)):
         lat2 = float(estaciones[i][LAT].replace(",","."))
@@ -66,21 +67,23 @@ def get_precio(lat1, lon1):
         d = haversine(lat1, lon1, lat2, lon2)
         if d <= 4:
             precio_str = estaciones[i][GASOLINA]
+            calle = estaciones[i][CALLE]
             if precio_str != "":
                 lista.append(float(precio_str.replace(",",".")))
                 distancia.append(d)
                 coords.append((lat2, lon2))
-    lista_ordenada, distancia_ordenada, coords_ordenada = ordenar(lista, distancia, coords)
-    distancia_ordenada1, lista_ordenada1, coords_ordenada1 = ordenar(distancia, lista, coords)
-    orden_precio = {"Precio": [], "Ubicación": [], "Distancia": []}
-    orden_distancia = {"Precio": [], "Ubicación": [], "Distancia": []} 
+                calles.append(calle)
+    lista_ordenada, distancia_ordenada, calles_ordenada = ordenar(lista, distancia, calles)
+    distancia_ordenada1, lista_ordenada1, calles_ordenada1 = ordenar(distancia, lista, calles)
+    orden_precio = {"Precio": [], "Ubicación": [], "Distancia (km)": []}
+    orden_distancia = {"Precio": [], "Ubicación": [], "Distancia (km)": []} 
     for i in range(len(lista_ordenada)):
         orden_precio["Precio"].append(lista_ordenada[i])
-        orden_precio["Ubicación"].append(coords_ordenada[i])
+        orden_precio["Ubicación"].append(calles_ordenada[i])
         orden_precio["Distancia"].append(distancia_ordenada[i])
     for i in range(len(distancia_ordenada1)):
         orden_distancia["Precio"].append(lista_ordenada1[i])
-        orden_distancia["Ubicación"].append(coords_ordenada1[i])
+        orden_distancia["Ubicación"].append(calles_ordenada1[i])
         orden_distancia["Distancia"].append(distancia_ordenada1[i])
     return orden_precio, orden_distancia
 
