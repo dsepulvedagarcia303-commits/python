@@ -2,7 +2,6 @@ import streamlit as st
 from streamlit_js_eval import get_geolocation
 from geopy.geocoders import Nominatim
 import requests
-import pandas as pd
 import math
 
 R = 6371
@@ -43,15 +42,16 @@ def get_coords():
     return None, None
 
 def haversine(lat1, lon1, lat2, lon2):
-    lat1_rad = math.radians(lat1)
-    lat2_rad = math.radians(lat2)
-    lon1_rad = math.radians(lon1)
-    lon2_rad = math.radians(lon2)
-    inc_lat = lat2_rad - lat1_rad
-    inc_lon = lon2_rad - lon1_rad
-    a = math.sin(inc_lat/2)**2 + math.cos(lat1_rad)*math.cos(lat2_rad)*(math.sin(inc_lon/2)**2)
-    d = 2*R*math.asin(math.sqrt(a))
-    return round(d, 2)
+    if lat1 != None and lat2 != None:
+        lat1_rad = math.radians(lat1)
+        lat2_rad = math.radians(lat2)
+        lon1_rad = math.radians(lon1)
+        lon2_rad = math.radians(lon2)
+        inc_lat = lat2_rad - lat1_rad
+        inc_lon = lon2_rad - lon1_rad
+        a = math.sin(inc_lat/2)**2 + math.cos(lat1_rad)*math.cos(lat2_rad)*(math.sin(inc_lon/2)**2)
+        d = 2*R*math.asin(math.sqrt(a))
+        return round(d, 2)
     
 def get_precio():
     lat1, lon1 = get_coords()
