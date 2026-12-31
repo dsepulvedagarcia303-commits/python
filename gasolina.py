@@ -64,6 +64,13 @@ def get_precio(lat1, lon1):
     distancia = []
     coords = []
     calles = []
+    enlaces1 = []
+    enlaces2 = []
+    orden_precio = {"Precio": [], "Ubicación": [], "Distancia (km)": []}
+    orden_distancia = {"Precio": [], "Ubicación": [], "Distancia (km)": []}
+    direcciones = {"Ubicación por precio": [], "Ubicación por distancia": []}
+    dp = direcciones["Ubicación por precio"]
+    dd = direcciones["Ubicación por distancia"]
     estaciones = datos()[PRECIOS]
     for i in range(len(estaciones)):
         lat2 = float(estaciones[i][LAT].replace(",","."))
@@ -79,17 +86,25 @@ def get_precio(lat1, lon1):
                 calles.append(calle)
     lista_ordenada, distancia_ordenada, calles_ordenada, coords_ordenada = ordenar(lista, distancia, calles, coords)
     distancia_ordenada1, lista_ordenada1, calles_ordenada1, coords_ordenada1 = ordenar(distancia, lista, calles, coords)
-    orden_precio = {"Precio": [], "Ubicación": [], "Distancia (km)": []}
-    orden_distancia = {"Precio": [], "Ubicación": [], "Distancia (km)": []} 
+    for i in range(len(calles_ordenada)):
+        dp.append(calles_ordenada[i])
+    for i in range(len(calles_ordenada1)):
+        dd.append(calles_ordenada1[i])
+    for i in range(len(coords_ordenada)):
+        coord = coords_ordenada[i]              
+        enlaces1.append("https://www.google.com/maps/dir/?api=1&destination=" + str(coord[0]) + "," + str(coord[1]))
+    for i in range(len(coords_ordenada1)):
+        coord = coords_ordenada1[i]              
+        enlaces2.append("https://www.google.com/maps/dir/?api=1&destination=" + str(coord[0]) + "," + str(coord[1]))
     for i in range(len(lista_ordenada)):
         orden_precio["Precio"].append(lista_ordenada[i])
-        orden_precio["Ubicación"].append(calles_ordenada[i])
+        orden_precio["Ubicación"].append(enlaces1[i])
         orden_precio["Distancia (km)"].append(distancia_ordenada[i])
     for i in range(len(distancia_ordenada1)):
         orden_distancia["Precio"].append(lista_ordenada1[i])
-        orden_distancia["Ubicación"].append(calles_ordenada1[i])
+        orden_distancia["Ubicación"].append(enlaces2[i])
         orden_distancia["Distancia (km)"].append(distancia_ordenada1[i])
-    return orden_precio, orden_distancia
+    return orden_precio, orden_distancia, direcciones
 
 def litros_distancia(distancia):
     return distancia * 0.06
