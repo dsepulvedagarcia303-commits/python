@@ -2,6 +2,9 @@ import streamlit as st
 import gasolina as gas
 
 st.title("Calculadora de gasolina")
-precio, distancia = gas.get_precio()
+if lat1 is None or lon1 is None:
+  st.info("Permite el acceso a la ubicación o espera un momento")
+else:
+  precio, distancia = gas.get_precio()
 st.table(precio)
 st.table(distancia)
