@@ -1,5 +1,4 @@
 requests
 streamlit
 streamlit-js-eval
-geopy
 pandas
