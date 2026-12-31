@@ -64,7 +64,7 @@ def get_precio(lat1, lon1):
         lat2 = float(datos()[PRECIOS][i][LAT].replace(",","."))
         lon2 = float(datos()[PRECIOS][i][LON].replace(",","."))
         d = haversine(lat1, lon1, lat2, lon2)
-        if d <= 10:
+        if d <= 4:
             if datos()[PRECIOS][i][GASOLINA] != "":
                 lista.append(float(datos()[PRECIOS][i][GASOLINA].replace(",",".")))
                 distancia.append(d)
