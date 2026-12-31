@@ -63,7 +63,7 @@ def get_precio():
         lat2 = float(datos()[PRECIOS][i][LAT].replace(",","."))
         lon2 = float(datos()[PRECIOS][i][LON].replace(",","."))
         d = haversine(lat1, lon1, lat2, lon2)
-        if d <= 3:
+        if d <= 10:
             if datos()[PRECIOS][i][GASOLINA] != "":
                 lista.append(float(datos()[PRECIOS][i][GASOLINA].replace(",",".")))
                 distancia.append(d)
@@ -80,9 +80,7 @@ def get_precio():
         orden_distancia["Precio"].append(lista_ordenada1[i])
         orden_distancia["Ubicación"].append(coords_ordenada1[i])
         orden_distancia["Distancia"].append(distancia_ordenada1[i])
-    st.table(orden_precio)
-    st.table(orden_distancia)
-    return lista, distancia, coords
+    return orden_precio, orden_distancia
 
 def litros_distancia(distancia):
     return distancia * 0.06
