@@ -88,8 +88,5 @@ def litros_distancia(distancia):
 def distancia_litros(litros):
     return (100 * litros)/6
 
-def coste_distancia(distancia, cp):
-    return litros_distancia(distancia) * get_media(cp)
-
 def litros_euro(litros, precio):
     return litros * precio
