@@ -16,10 +16,11 @@ headers = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
 }
 
-def ordenar(lista1, lista2, lista3):
+def ordenar(lista1, lista2, lista3, lista4):
     lista1_1 = lista1
     lista2_1 = lista2
     lista3_1 = lista3
+    lista4_1 = lista4
     n = len(lista1_1)
     for i in range(n - 1):
         for j in range(n - 1 - i):
@@ -27,7 +28,8 @@ def ordenar(lista1, lista2, lista3):
                 lista1_1[j], lista1_1[j + 1] = lista1_1[j + 1], lista1_1[j]
                 lista2_1[j], lista2_1[j + 1] = lista2_1[j + 1], lista2_1[j]
                 lista3_1[j], lista3_1[j + 1] = lista3_1[j + 1], lista3_1[j]
-    return lista1_1, lista2_1, lista3_1
+                lista4_1[j], lista4_1[j + 1] = lista4_1[j + 1], lista4_1[j]
+    return lista1_1, lista2_1, lista3_1, lista4_1
 
 @st.cache_data(ttl=1800)
 def datos():
