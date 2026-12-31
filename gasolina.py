@@ -55,8 +55,7 @@ def haversine(lat1, lon1, lat2, lon2):
     d = 2*R*math.asin(math.sqrt(a))
     return round(d, 2)
     
-def get_precio():
-    lat1, lon1 = get_coords()
+def get_precio(lat1, lon1):
     lista = []
     distancia = []
     coords = []
