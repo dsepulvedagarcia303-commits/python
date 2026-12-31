@@ -17,10 +17,10 @@ headers = {
 }
 
 def ordenar(lista1, lista2, lista3, lista4):
-    lista1_1 = lista1
-    lista2_1 = lista2
-    lista3_1 = lista3
-    lista4_1 = lista4
+    lista1_1 = lista1.copy()
+    lista2_1 = lista2.copy()
+    lista3_1 = lista3.copy()
+    lista4_1 = lista4.copy()
     n = len(lista1_1)
     for i in range(n - 1):
         for j in range(n - 1 - i):
