@@ -18,14 +18,17 @@ headers = {
 }
 
 def ordenar(lista1, lista2, lista3):
-    n = len(lista1)
+    lista1_1 = lista1
+    lista2_1 = lista2
+    lista3_1 = lista3
+    n = len(lista1_1)
     for i in range(n - 1):
         for j in range(n - 1 - i):
-            if lista1[j] > lista1[j + 1]:
-                lista1[j], lista1[j + 1] = lista1[j + 1], lista1[j]
-                lista2[j], lista2[j + 1] = lista2[j + 1], lista2[j]
-                lista3[j], lista3[j + 1] = lista3[j + 1], lista3[j]
-    return lista1, lista2, lista3
+            if lista1_1[j] > lista1_1[j + 1]:
+                lista1_1[j], lista1_1[j + 1] = lista1_1[j + 1], lista1_1[j]
+                lista2_1[j], lista2_1[j + 1] = lista2_1[j + 1], lista2_1[j]
+                lista3_1[j], lista3_1[j + 1] = lista3_1[j + 1], lista3_1[j]
+    return lista1_1, lista2_1, lista3_1
 
 @st.cache_data(ttl=1800)
 def datos():
