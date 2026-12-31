@@ -40,6 +40,8 @@ def get_coords():
         lat = ubicacion["coords"]["latitude"]
         lon = ubicacion["coords"]["longitude"]
         return lat, lon
+    else:
+        return None, None
     
 
 def haversine(lat1, lon1, lat2, lon2):
@@ -54,8 +56,7 @@ def haversine(lat1, lon1, lat2, lon2):
     return round(d, 2)
     
 def get_precio():
-    while not ubicacion:
-        lat1, lon1 = get_coords()
+    lat1, lon1 = get_coords()
     lista = []
     distancia = []
     coords = []
