@@ -43,13 +43,13 @@ def get_coords():
     return None, None
 
 def haversine(lat1, lon1, lat2, lon2):
-    lat1 = math.radians(lat1)
-    lat2 = math.radians(lat2)
-    lon1 = math.radians(lon1)
-    lon2 = math.radians(lon2)
-    inc_lat = lat2 - lat1
-    inc_lon = lon2 - lon1
-    a = math.sin(inc_lat/2)**2 + math.cos(lat1)*math.cos(lat2)*(math.sin(inc_lon/2)**2)
+    lat1_rad = math.radians(lat1)
+    lat2_rad = math.radians(lat2)
+    lon1_rad = math.radians(lon1)
+    lon2_rad = math.radians(lon2)
+    inc_lat = lat2_rad - lat1_rad
+    inc_lon = lon2_rad - lon1_rad
+    a = math.sin(inc_lat/2)**2 + math.cos(lat1_rad)*math.cos(lat2_rad)*(math.sin(inc_lon/2)**2)
     d = 2*R*math.asin(math.sqrt(a))
     return round(d, 2)
     
