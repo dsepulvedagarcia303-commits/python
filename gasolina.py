@@ -76,8 +76,8 @@ def get_precio(lat1, lon1):
                 distancia.append(d)
                 coords.append((lat2, lon2))
                 calles.append(calle)
-    lista_ordenada, distancia_ordenada, calles_ordenada = ordenar(lista, distancia, calles)
-    distancia_ordenada1, lista_ordenada1, calles_ordenada1 = ordenar(distancia, lista, calles)
+    lista_ordenada, distancia_ordenada, calles_ordenada, coords_ordenada = ordenar(lista, distancia, calles, coords)
+    distancia_ordenada1, lista_ordenada1, calles_ordenada1, coords_ordenada1 = ordenar(distancia, lista, calles, coords)
     orden_precio = {"Precio": [], "Ubicación": [], "Distancia (km)": []}
     orden_distancia = {"Precio": [], "Ubicación": [], "Distancia (km)": []} 
     for i in range(len(lista_ordenada)):
