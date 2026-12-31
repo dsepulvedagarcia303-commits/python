@@ -80,11 +80,11 @@ def get_precio(lat1, lon1):
     for i in range(len(lista_ordenada)):
         orden_precio["Precio"].append(lista_ordenada[i])
         orden_precio["Ubicación"].append(calles_ordenada[i])
-        orden_precio["Distancia"].append(distancia_ordenada[i])
+        orden_precio["Distancia (km)"].append(distancia_ordenada[i])
     for i in range(len(distancia_ordenada1)):
         orden_distancia["Precio"].append(lista_ordenada1[i])
         orden_distancia["Ubicación"].append(calles_ordenada1[i])
-        orden_distancia["Distancia"].append(distancia_ordenada1[i])
+        orden_distancia["Distancia (km)"].append(distancia_ordenada1[i])
     return orden_precio, orden_distancia
 
 def litros_distancia(distancia):
