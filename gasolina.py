@@ -1,6 +1,5 @@
 import streamlit as st
 from streamlit_js_eval import get_geolocation
-from geopy.geocoders import Nominatim
 import requests
 import math
 
