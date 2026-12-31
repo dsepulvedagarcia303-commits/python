@@ -61,12 +61,13 @@ def get_precio(lat1, lon1):
     coords = []
     estaciones = datos()[PRECIOS]
     for i in range(len(estaciones)):
-        lat2 = float(datos()[PRECIOS][i][LAT].replace(",","."))
-        lon2 = float(datos()[PRECIOS][i][LON].replace(",","."))
+        lat2 = float(estaciones[i][LAT].replace(",","."))
+        lon2 = float(estaciones[i][LON].replace(",","."))
         d = haversine(lat1, lon1, lat2, lon2)
         if d <= 4:
-            if datos()[PRECIOS][i][GASOLINA] != "":
-                lista.append(float(datos()[PRECIOS][i][GASOLINA].replace(",",".")))
+            precio_str = estaciones[i][GASOLINA]
+            if precio_str != "":
+                lista.append(float(precio_str.replace(",",".")))
                 distancia.append(d)
                 coords.append((lat2, lon2))
     lista_ordenada, distancia_ordenada, coords_ordenada = ordenar(lista, distancia, coords)
